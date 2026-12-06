@@ -13,7 +13,7 @@ export function useProductImageUrl(value: string | null | undefined) {
     let active = true;
     if (!value) { setUrl(null); return; }
     if (/^https?:\/\//i.test(value)) { setUrl(value); return; }
-    supabase.storage.from(BUCKET).createSignedUrl(value, 120).then(({ data }) => {
+    supabase.storage.from(BUCKET).createSignedUrl(value, 30).then(({ data }) => {
       if (active) setUrl(data?.signedUrl ?? null);
     });
     return () => { active = false; };
