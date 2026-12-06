@@ -43,6 +43,13 @@
       "when": 1794255012924,
       "tag": "0005_server_derived_sale_totals",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796528297347,
+      "tag": "0006_harden_stock_sales_roles_fiscal",
+      "breakpoints": true
     }
   ]
 }
