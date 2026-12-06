@@ -50,6 +50,13 @@
       "when": 1796528297347,
       "tag": "0006_harden_stock_sales_roles_fiscal",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796528670626,
+      "tag": "0007_free_access_for_all",
+      "breakpoints": true
     }
   ]
 }

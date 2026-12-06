@@ -77,10 +77,11 @@ const faqs = [
   { q: "¿Puedo controlar vencimientos y stock mínimo?", a: "Sí. Configurás mínimos y máximos, seguís vencimientos y detectás productos sin rotación." },
   { q: "¿Puedo conectar Mercado Libre, Tienda Nube o Shopify?", a: "Sí. OneStock contempla integraciones con esos canales, WhatsApp Business y ARCA para facturación electrónica." },
   { q: "¿Mis datos están seguros?", a: "La información está cifrada, con backups automáticos, accesos individuales y permisos por usuario." },
-  { q: "¿Qué pasa cuando termina el período de prueba?", a: "Después de los 7 días elegís un plan para continuar sin perder datos. No pedimos tarjeta para empezar." },
+  { q: "¿Tiene costo empezar?", a: "No. Por el momento OneStock es gratuito: te registrás y usás el sistema sin tarjeta." },
 ];
 
 const plans = [
+  { name: "Free", monthly: 0, tag: "Gratis", desc: "Usá OneStock sin costo mientras dure el lanzamiento.", features: ["Acceso completo al sistema", "Productos y stock", "Sistema caja", "Alertas de stock", "Sin tarjeta de crédito"] },
   { name: "Inicial", monthly: 34700, tag: "Para empezar", desc: "Para el que recién empieza a ordenar el local.", features: ["Hasta 500 productos", "1 depósito", "1 usuario", "300 operaciones mensuales", "Alertas de stock", "Proveedores ilimitados", "Soporte por email y WhatsApp", "Integración con ARCA"] },
   { name: "Premium", monthly: 56200, tag: "Para crecer", desc: "Más depósitos, más usuarios y ventas online conectadas.", features: ["Todo lo del plan Inicial", "Hasta 2.000 productos", "Hasta 3 depósitos", "Hasta 3 usuarios", "Operaciones ampliadas", "Integración con Mercado Libre", "Integración con Tienda Nube"] },
   { name: "Empresarial", monthly: 124400, tag: "Para escalar", desc: "Gestión móvil e inteligencia artificial para tu operación.", features: ["Todo lo del plan Premium", "Versión móvil del sistema", "Bot de WhatsApp con IA", "Asistente IA dentro del sistema", "Carga y pedidos automáticos con IA", "Soporte prioritario"] },
@@ -222,10 +223,10 @@ export default function Index() {
                 Compras, ventas, depósitos, proveedores y reportes en un sistema simple, en español y hecho para la operación real.
               </p>
               <div className="mt-9 flex flex-wrap items-center gap-6">
-                <Button asChild size="lg" className="h-12 rounded-none px-7"><Link to="/register">Comenzar prueba gratuita <ArrowRight /></Link></Button>
+                <Button asChild size="lg" className="h-12 rounded-none px-7"><Link to="/register">Empezar gratis <ArrowRight /></Link></Button>
                 <a href="#roadmap" className="border-b border-foreground pb-1 text-sm font-medium">Ver cómo funciona ↓</a>
               </div>
-              <p className="mt-5 text-xs text-muted-foreground">7 días gratis · Sin tarjeta · Cancelá cuando quieras</p>
+              <p className="mt-5 text-xs text-muted-foreground">Gratis · Sin tarjeta</p>
             </div>
             <div className="relative z-10 lg:col-span-5 lg:pl-4">
               <div className="relative rotate-1 transition-transform duration-500 hover:rotate-0"><ProductMockup /></div>
@@ -331,27 +332,28 @@ export default function Index() {
         <section id="pricing" className="bg-card px-4 py-24 md:py-32">
           <div className="container max-w-6xl">
             <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
-              <div><p className="text-xs font-semibold uppercase text-primary">Precios claros</p><h2 className="mt-4 max-w-2xl font-display text-5xl leading-tight">Empezá simple. Escalá cuando lo necesites.</h2><p className="mt-4 text-muted-foreground">Precios en pesos argentinos. Probá 7 días sin tarjeta.</p></div>
+              <div><p className="text-xs font-semibold uppercase text-primary">Precios claros</p><h2 className="mt-4 max-w-2xl font-display text-5xl leading-tight">Empezá simple. Escalá cuando lo necesites.</h2><p className="mt-4 text-muted-foreground">Precios en pesos argentinos. Empezá gratis, sin tarjeta.</p></div>
               <div className="flex border border-landing-line p-1" aria-label="Frecuencia de pago">
                 <Button variant="ghost" className={`rounded-none ${cycle === "mensual" ? "bg-landing-ink text-landing-paper hover:bg-landing-ink hover:text-landing-paper" : ""}`} onClick={() => setCycle("mensual")}>Mensual</Button>
                 <Button variant="ghost" className={`rounded-none ${cycle === "anual" ? "bg-landing-ink text-landing-paper hover:bg-landing-ink hover:text-landing-paper" : ""}`} onClick={() => setCycle("anual")}>Anual · −10%</Button>
               </div>
             </div>
-            <div className="mt-14 grid md:grid-cols-2 xl:grid-cols-4">
+            <div className="mt-14 grid md:grid-cols-2 xl:grid-cols-5">
               {plans.map((plan, index) => {
                 const price = plan.monthly == null ? null : cycle === "anual" ? Math.round(plan.monthly * .9) : plan.monthly;
                 const custom = plan.monthly == null;
+                const free = plan.monthly === 0;
                 return (
                   <article key={plan.name} className={`flex flex-col border border-landing-line p-7 md:p-10 ${index === 0 ? "bg-landing-ink text-landing-paper" : "bg-landing-paper xl:my-6"}`}>
                     <p className={`text-xs font-semibold uppercase ${index === 0 ? "text-primary-glow" : "text-primary"}`}>{plan.tag}</p>
                     <h3 className="mt-4 font-display text-4xl">{plan.name}</h3>
                     <p className={`mt-2 text-sm ${index === 0 ? "text-landing-dark-muted" : "text-muted-foreground"}`}>{plan.desc}</p>
                     <div className="my-8 min-h-16">
-                      {custom ? <><p className="font-display text-3xl">Hablemos</p><p className="mt-1 text-xs text-muted-foreground">Armamos una propuesta para tu operación.</p></> : <><p><span className="font-display text-5xl">{fmtAR(price ?? 0)}</span><span className="text-sm"> /mes</span></p><p className={`mt-1 text-xs ${index === 0 ? "text-landing-dark-muted" : "text-muted-foreground"}`}>{cycle === "anual" ? "Valor mensual abonando el año completo" : `Anual: ${fmtAR(Math.round((plan.monthly ?? 0) * .9))}/mes`}</p></>}
+                      {free ? <><p className="font-display text-5xl">$0</p><p className="mt-1 text-xs text-landing-dark-muted">Gratis por ahora</p></> : custom ? <><p className="font-display text-3xl">Hablemos</p><p className="mt-1 text-xs text-muted-foreground">Armamos una propuesta para tu operación.</p></> : <><p><span className="font-display text-5xl">{fmtAR(price ?? 0)}</span><span className="text-sm"> /mes</span></p><p className={`mt-1 text-xs ${index === 0 ? "text-landing-dark-muted" : "text-muted-foreground"}`}>{cycle === "anual" ? "Valor mensual abonando el año completo" : `Anual: ${fmtAR(Math.round((plan.monthly ?? 0) * .9))}/mes`}</p></>}
                     </div>
                     <ul className="mb-8 flex-1 space-y-3">{plan.features.map((item) => <li key={item} className="flex gap-3 text-sm"><Check className={`mt-0.5 h-4 w-4 shrink-0 ${index === 0 ? "text-primary-glow" : "text-primary"}`} />{item}</li>)}</ul>
                     <Button asChild variant={index === 0 ? "secondary" : "outline"} className="h-12 rounded-none">
-                      <a href={custom ? contactWA : (MP_LINKS[plan.name]?.[cycle] ?? contactWA)} target="_blank" rel="noopener noreferrer">{custom ? "Contactar ventas" : MP_LINKS[plan.name] ? "Contratar" : "Consultar"}</a>
+                      {free ? <Link to="/register">Empezar gratis</Link> : <a href={custom ? contactWA : (MP_LINKS[plan.name]?.[cycle] ?? contactWA)} target="_blank" rel="noopener noreferrer">{custom ? "Contactar ventas" : MP_LINKS[plan.name] ? "Contratar" : "Consultar"}</a>}
                     </Button>
                   </article>
                 );

@@ -74,7 +74,7 @@ export default function Register() {
         </Link>
         <div>
           <div className="mb-8 space-y-3">
-            {["14 días de prueba gratuita", "Sin tarjeta de crédito", "Cancelá cuando quieras"].map((item) => (
+            {["Gratis por ahora", "Sin tarjeta de crédito", "Cancelá cuando quieras"].map((item) => (
               <div key={item} className="flex items-center gap-3 text-white/80">
                 <div className="h-1.5 w-1.5 rounded-full bg-accent" />
                 {item}
